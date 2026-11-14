@@ -1,0 +1,34 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="b4sxKpMxkfMTzHTD1m6i">
+    <mxGraphModel dx="936" dy="498" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="-EQeihQ_10rB-mcQY3UQ-6" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="USERS" vertex="1">
+          <mxGeometry height="185" width="260" x="30" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="-EQeihQ_10rB-mcQY3UQ-7" parent="-EQeihQ_10rB-mcQY3UQ-6" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;p&gt;&lt;code dir=&quot;ltr&quot;&gt;id&lt;/code&gt; — BIGINT (PK)&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;code dir=&quot;ltr&quot;&gt;name&lt;/code&gt; — VARCHAR(100)&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;code dir=&quot;ltr&quot;&gt;email&lt;/code&gt; — VARCHAR(255)&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;code dir=&quot;ltr&quot;&gt;password_hash&lt;/code&gt; — VARCHAR(255)&lt;/p&gt;" vertex="1">
+          <mxGeometry height="30" width="210" x="30" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="-EQeihQ_10rB-mcQY3UQ-8" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=23;" value="TRIPS" vertex="1">
+          <mxGeometry height="310" width="290" x="430" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="-EQeihQ_10rB-mcQY3UQ-9" parent="-EQeihQ_10rB-mcQY3UQ-8" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;p&gt;id — BIGINT (PK)&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;code dir=&quot;ltr&quot;&gt;user_id&lt;/code&gt; — BIGINT (FK, NOT NULL)&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;code dir=&quot;ltr&quot;&gt;trip_name&lt;/code&gt; — VARCHAR(150) (NOT NULL)&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;code dir=&quot;ltr&quot;&gt;destination&lt;/code&gt; — VARCHAR(255) (NOT NULL)&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;code dir=&quot;ltr&quot;&gt;start_date&lt;/code&gt; — DATE (NOT NULL)&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;code dir=&quot;ltr&quot;&gt;end_date&lt;/code&gt; — DATE (NOT NULL)&lt;/p&gt;" vertex="1">
+          <mxGeometry height="30" width="150" x="70" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="-EQeihQ_10rB-mcQY3UQ-10" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="ITINERARY_ITEMS" vertex="1">
+          <mxGeometry height="410" width="260" x="60" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="-EQeihQ_10rB-mcQY3UQ-11" parent="-EQeihQ_10rB-mcQY3UQ-10" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;meta charset=&quot;utf-8&quot;&gt;&lt;p&gt;&lt;span&gt;&lt;span&gt; &lt;/span&gt;&lt;code&gt;&lt;span&gt;id&lt;/span&gt;&lt;/code&gt;&lt;span&gt; — BIGINT (PK)&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;&lt;code&gt;&lt;span&gt;trip_id&lt;/span&gt;&lt;/code&gt;&lt;span&gt; — BIGINT (FK, NOT NULL)&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;&lt;code&gt;&lt;span&gt;place_name&lt;/span&gt;&lt;/code&gt;&lt;span&gt; — VARCHAR(255) (NOT NULL)&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;&lt;code&gt;&lt;span&gt;activity_type&lt;/span&gt;&lt;/code&gt;&lt;span&gt; — VARCHAR(50) (NOT NULL)&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;&lt;code&gt;&lt;span&gt;activity_date&lt;/span&gt;&lt;/code&gt;&lt;span&gt; — DATE (NOT NULL)&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;&lt;code&gt;&lt;span&gt;start_time&lt;/span&gt;&lt;/code&gt;&lt;span&gt; — TIME (optional)&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;&lt;code&gt;&lt;span&gt;notes&lt;/span&gt;&lt;/code&gt;&lt;span&gt; — TEXT (optional)&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="90" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="-EQeihQ_10rB-mcQY3UQ-12" edge="1" parent="-EQeihQ_10rB-mcQY3UQ-10" source="-EQeihQ_10rB-mcQY3UQ-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="-EQeihQ_10rB-mcQY3UQ-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="-EQeihQ_10rB-mcQY3UQ-13" edge="1" parent="-EQeihQ_10rB-mcQY3UQ-10" source="-EQeihQ_10rB-mcQY3UQ-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="-EQeihQ_10rB-mcQY3UQ-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

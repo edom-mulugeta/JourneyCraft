@@ -1,0 +1,25 @@
+# IntelliJ
+.idea/
+*.iml
+
+# Spring Boot
+target/
+build/
+.gradle/
+*.class
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
