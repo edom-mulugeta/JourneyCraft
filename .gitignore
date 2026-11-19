@@ -23,3 +23,6 @@ dist/
 
 # Logs
 *.log
+
+# Local session cookies
+journeycraft-cookies.txt

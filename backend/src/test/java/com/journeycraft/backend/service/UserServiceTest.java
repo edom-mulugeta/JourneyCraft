@@ -10,6 +10,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+import org.springframework.security.authentication.BadCredentialsException;
 
 class UserServiceTest {
 
@@ -91,4 +92,79 @@ class UserServiceTest {
         verify(userRepository)
                 .existsByEmail("alex@example.com");
     }
+
+
+    @Test
+    void loginSucceedsWithCorrectPassword() {
+
+        User user = new User(
+                "Alex",
+                "alex@example.com",
+                "storedHashedPassword"
+        );
+
+        when(userRepository.findByEmail("alex@example.com"))
+                .thenReturn(java.util.Optional.of(user));
+
+        when(passwordEncoder.matches(
+                "Password123!",
+                "storedHashedPassword"
+        )).thenReturn(true);
+
+        User result = userService.verifyLogin(
+                "alex@example.com",
+                "Password123!"
+        );
+
+        assertEquals("alex@example.com", result.getEmail());
+
+        verify(passwordEncoder).matches(
+                "Password123!",
+                "storedHashedPassword"
+        );
+    }
+
+    @Test
+    void loginFailsWithIncorrectPassword() {
+
+        User user = new User(
+                "Alex",
+                "alex@example.com",
+                "storedHashedPassword"
+        );
+
+        when(userRepository.findByEmail("alex@example.com"))
+                .thenReturn(java.util.Optional.of(user));
+
+        when(passwordEncoder.matches(
+                "WrongPassword",
+                "storedHashedPassword"
+        )).thenReturn(false);
+
+        assertThrows(
+                BadCredentialsException.class,
+                () -> userService.verifyLogin(
+                        "alex@example.com",
+                        "WrongPassword"
+                )
+        );
+    }
+
+    @Test
+    void loginFailsWhenUserDoesNotExist() {
+
+        when(userRepository.findByEmail("unknown@example.com"))
+                .thenReturn(java.util.Optional.empty());
+
+        assertThrows(
+                BadCredentialsException.class,
+                () -> userService.verifyLogin(
+                        "unknown@example.com",
+                        "Password123!"
+                )
+        );
+
+        verifyNoInteractions(passwordEncoder);
+    }
+
 }
