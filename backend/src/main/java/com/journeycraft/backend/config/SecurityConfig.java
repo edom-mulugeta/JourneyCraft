@@ -36,11 +36,14 @@ public class SecurityConfig {
                         )
                 )
                 .authorizeHttpRequests(auth -> auth
+
                         .requestMatchers(
                                 "/api/health",
+                                "/api/csrf",
                                 "/api/auth/register",
                                 "/api/auth/login"
                         ).permitAll()
+
                         .anyRequest().authenticated()
                 )
                 .logout(logout -> logout
