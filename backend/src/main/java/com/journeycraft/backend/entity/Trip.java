@@ -3,6 +3,8 @@ package com.journeycraft.backend.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "trips")
@@ -27,6 +29,15 @@ public class Trip {
 
     @Column(name = "end_date", nullable = false)
     private LocalDate endDate;
+
+
+    @OneToMany(
+            mappedBy = "trip",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<ItineraryItem> itineraryItems = new ArrayList<>();
+
 
     public Trip() {
     }

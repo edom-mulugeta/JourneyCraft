@@ -1,5 +1,6 @@
 
 package com.journeycraft.backend.config;
+import jakarta.servlet.DispatcherType;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -35,17 +36,21 @@ public class SecurityConfig {
                                 "/api/auth/logout"
                         )
                 )
-                .authorizeHttpRequests(auth -> auth
 
+
+                .authorizeHttpRequests(auth -> auth
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(
                                 "/api/health",
                                 "/api/csrf",
+                                "/api/discovery/**",
                                 "/api/auth/register",
                                 "/api/auth/login"
                         ).permitAll()
-
                         .anyRequest().authenticated()
                 )
+
+
                 .logout(logout -> logout
                         .logoutUrl("/api/auth/logout")
                         .logoutSuccessHandler((request, response, authentication) -> {
