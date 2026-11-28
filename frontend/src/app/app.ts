@@ -92,6 +92,46 @@ interface AttractionPhoto {
         ✈ JourneyCraft
       </div>
 
+      <!-- HOMEPAGE NAVIGATION (scrolls to existing sections) -->
+
+      <nav class="site-nav" aria-label="Main navigation">
+
+        <button
+          type="button"
+          class="nav-link"
+          (click)="scrollToSection('.home-hero')"
+        >
+          Home
+        </button>
+
+        <button
+          type="button"
+          class="nav-link"
+          (click)="scrollToSection('.discovery')"
+        >
+          Explore
+        </button>
+
+        <button
+          *ngIf="user"
+          type="button"
+          class="nav-link"
+          (click)="scrollToSection('.dashboard')"
+        >
+          My Vacations
+        </button>
+
+        <button
+          *ngIf="!user"
+          type="button"
+          class="nav-link nav-cta"
+          (click)="scrollToSection('.auth-card')"
+        >
+          Log in
+        </button>
+
+      </nav>
+
       <div *ngIf="user" class="account">
 
         <span>
@@ -109,6 +149,225 @@ interface AttractionPhoto {
       </div>
 
     </header>
+
+    <!-- ================================= -->
+    <!-- HOMEPAGE (presentation only) -->
+    <!-- ================================= -->
+
+    <div class="home">
+
+      <!-- HERO -->
+
+      <section class="home-hero" aria-labelledby="homeHeroTitle">
+
+        <img
+          class="home-hero-image"
+          src="images/home/hero-positano.jpg"
+          alt="Pastel hillside village of Positano above the sea on Italy's Amalfi Coast"
+          width="1920"
+          height="1440"
+        />
+
+        <div class="home-hero-shade"></div>
+
+        <div class="home-hero-content">
+
+          <span class="home-eyebrow">
+            Thoughtful travel planning
+          </span>
+
+          <h1 id="homeHeroTitle">
+            Discover the world.<br />
+            Plan your story.
+          </h1>
+
+          <p>
+            Explore beautiful destinations, discover extraordinary
+            places, and create unforgettable journeys.
+          </p>
+
+          <div class="home-hero-actions">
+
+            <button
+              type="button"
+              class="home-btn home-btn-primary"
+              (click)="scrollToSection('.discovery')"
+            >
+              Explore Destinations
+            </button>
+
+            <button
+              type="button"
+              class="home-btn home-btn-ghost"
+              (click)="scrollToSection(user ? '.dashboard' : '.auth-card')"
+            >
+              Plan a Vacation
+            </button>
+
+          </div>
+
+        </div>
+
+        <p class="home-hero-credit">
+          Photo:
+          <a
+            href="https://commons.wikimedia.org/wiki/File:View_of_Positano.jpg"
+            target="_blank"
+            rel="noopener noreferrer"
+          >View of Positano</a>
+          by Alexis Lours,
+          <a
+            href="https://creativecommons.org/licenses/by/4.0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >CC BY 4.0</a>,
+          via Wikimedia Commons
+        </p>
+
+      </section>
+
+      <!-- FEATURED DESTINATIONS -->
+
+      <section
+        class="home-section"
+        aria-labelledby="homeFeaturedTitle"
+      >
+
+        <div class="home-section-heading">
+
+          <span class="home-eyebrow">
+            Featured destinations
+          </span>
+
+          <h2 id="homeFeaturedTitle">
+            Where will your story begin?
+          </h2>
+
+          <p>
+            Start with a timeless favourite and discover the
+            attractions waiting there.
+          </p>
+
+        </div>
+
+        <div class="home-destinations">
+
+          <article
+            *ngFor="let featured of featuredDestinations"
+            class="home-destination"
+          >
+
+            <div class="home-destination-media">
+
+              <img
+                [src]="featured.image"
+                [alt]="featured.alt"
+                loading="lazy"
+                width="960"
+                height="640"
+              />
+
+            </div>
+
+            <div class="home-destination-body">
+
+              <span class="home-destination-country">
+                {{ featured.country }}
+              </span>
+
+              <h3>
+                {{ featured.city }}
+              </h3>
+
+              <p>
+                {{ featured.tagline }}
+              </p>
+
+              <button
+                type="button"
+                class="home-btn home-btn-outline"
+                [disabled]="searchLoading"
+                (click)="exploreDestination(featured.query)"
+              >
+                Explore {{ featured.city }}
+              </button>
+
+              <p class="home-card-credit">
+                Photo:
+                <a
+                  [href]="featured.sourceUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >{{ featured.author }}</a>,
+                <a
+                  [href]="featured.licenseUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >{{ featured.license }}</a>,
+                via Wikimedia Commons
+              </p>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- HOW JOURNEYCRAFT WORKS -->
+
+      <section
+        class="home-section home-steps-section"
+        aria-labelledby="homeStepsTitle"
+      >
+
+        <div class="home-section-heading">
+
+          <span class="home-eyebrow">
+            How JourneyCraft works
+          </span>
+
+          <h2 id="homeStepsTitle">
+            From inspiration to itinerary
+          </h2>
+
+        </div>
+
+        <ol class="home-steps">
+
+          <li class="home-step">
+            <span class="home-step-number">01</span>
+            <h3>Discover destinations</h3>
+            <p>
+              Search any city to find landmarks, museums,
+              and attractions worth the journey.
+            </p>
+          </li>
+
+          <li class="home-step">
+            <span class="home-step-number">02</span>
+            <h3>Create your vacation</h3>
+            <p>
+              Give your trip a name, a destination,
+              and the dates you will be away.
+            </p>
+          </li>
+
+          <li class="home-step">
+            <span class="home-step-number">03</span>
+            <h3>Build your day-by-day itinerary</h3>
+            <p>
+              Add the places you discovered and arrange
+              each day exactly the way you like.
+            </p>
+          </li>
+
+        </ol>
+
+      </section>
+
+    </div>
 
     <main>
 
@@ -956,66 +1215,91 @@ interface AttractionPhoto {
   `,
 
   styles: [`
+    /* WARM LUXURY THEME
+       bg #FAF7F2 · surface #FFFCF8 · sand #F3ECE2
+       beige #E9DFD2 · line #E6DCCF · caramel #B88762
+       brown #795540 · text #302B27 */
 
     /* BASE */
 
     :host {
       display: block;
       min-height: 100vh;
-      background: #f5f7fb;
-      color: #17243b;
-      font-family: Arial, sans-serif;
+      background: #FAF7F2;
+      color: #302B27;
+      font: 15px/1.5 -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    h1,
+    h2,
+    h3,
+    .brand,
+    .place-title-button {
+      font-family: Palatino, 'Palatino Linotype', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #302B27;
+    }
+
     h1 {
-      font-size: 32px;
-      margin-bottom: 12px;
+      font-size: 38px;
+      margin: 0 0 12px;
     }
 
     h2 {
-      font-size: 23px;
+      font-size: 26px;
+      margin: 0 0 8px;
     }
 
     h3 {
-      margin-top: 8px;
+      font-size: 19px;
+      margin: 8px 0;
     }
 
     p {
-      color: #69758a;
-      line-height: 1.6;
+      color: #6F655C;
+      line-height: 1.65;
+      margin: 8px 0;
+    }
+
+    a {
+      color: #795540;
+      text-underline-offset: 3px;
     }
 
     /* HEADER */
 
     .topbar {
-      background: white;
-      padding: 20px 6%;
+      background: #FFFCF8;
+      padding: 18px 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #e1e6ee;
+      border-bottom: 1px solid #E6DCCF;
     }
 
     .brand {
-      font-size: 23px;
-      font-weight: 800;
-      color: #176b91;
+      font-size: 25px;
+      color: #795540;
     }
 
     .account {
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 16px;
+      color: #6F655C;
+      font-size: 14px;
     }
 
     main {
       max-width: 1200px;
       margin: auto;
-      padding: 30px 20px;
+      padding: 36px 20px 64px;
     }
 
     /* FORMS */
@@ -1028,7 +1312,7 @@ interface AttractionPhoto {
 
     label {
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13px;
       margin-top: 8px;
     }
 
@@ -1036,53 +1320,100 @@ interface AttractionPhoto {
     select,
     textarea {
       width: 100%;
-      padding: 12px;
-      border: 1px solid #d7dfe9;
-      border-radius: 9px;
-      background: white;
+      padding: 12px 14px;
+      border: 1px solid #E6DCCF;
+      border-radius: 10px;
+      background: #fff;
+      color: #302B27;
       font: inherit;
+      transition: border-color .2s, box-shadow .2s;
     }
 
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #B88762;
+      box-shadow: 0 0 0 3px #B8876233;
+    }
+
+    /* BUTTONS */
+
     button {
-      background: #176b91;
-      color: white;
-      border: none;
-      border-radius: 9px;
-      padding: 12px 16px;
-      font-weight: 600;
+      background: #795540;
+      color: #fff;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 11px 18px;
       cursor: pointer;
       margin-top: 8px;
       font: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background-color .2s, border-color .2s, box-shadow .2s;
+    }
+
+    button:hover:not(:disabled) {
+      background: #5F4232;
+      box-shadow: 0 4px 12px #5F42322e;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #B88762;
+      outline-offset: 2px;
     }
 
     button:disabled {
-      opacity: 0.5;
+      opacity: .55;
       cursor: not-allowed;
     }
 
-    .secondary {
-      background: #e6f1f7;
-      color: #176b91;
+    .secondary,
+    .map-link {
+      background: #FFFCF8;
+      color: #795540;
+      border: 1px solid #D9CBBB;
+    }
+
+    .secondary:hover:not(:disabled),
+    .map-link:hover {
+      background: #F3ECE2;
+      border-color: #B88762;
+      box-shadow: none;
     }
 
     .danger {
-      background: #fff0f0;
-      color: #b32626;
+      background: transparent;
+      color: #A23B2C;
+      border-color: #E8CFC7;
       margin-left: 8px;
     }
 
-    .text-button {
+    .danger:hover:not(:disabled) {
+      background: #FBEDE8;
+      box-shadow: none;
+    }
+
+    .text-button,
+    .text-button:hover:not(:disabled) {
       background: none;
-      color: #176b91;
+      box-shadow: none;
+      color: #795540;
+      padding: 11px 0;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     /* LAYOUT */
 
-    .panel {
-      background: white;
-      padding: 25px;
-      border-radius: 16px;
-      border: 1px solid #e4e9f1;
+    .panel,
+    .auth-card {
+      background: #FFFCF8;
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid #E6DCCF;
+      box-shadow: 0 1px 2px #302B270d;
     }
 
     .layout {
@@ -1091,97 +1422,175 @@ interface AttractionPhoto {
       gap: 24px;
     }
 
+    .layout > .panel > h2 {
+      padding-bottom: 14px;
+      border-bottom: 1px solid #E6DCCF;
+    }
+
     .section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 15px;
-      margin-bottom: 20px;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-header h2 {
+      font-size: 30px;
+    }
+
+    .section-header button,
+    .account button,
+    .back-button {
+      margin-top: 0;
     }
 
     .hero {
-      padding: 40px;
-      background: linear-gradient(
-        120deg,
-        #176b91,
-        #15a0a0
-      );
-      border-radius: 18px;
-      color: white;
-      margin-bottom: 25px;
+      padding: 48px 44px;
+      background: radial-gradient(120% 140% at 100% 0%, #B8876259, #B8876200 55%), #5F4232;
+      border-radius: 20px;
+      margin-bottom: 26px;
     }
 
-    .hero h1,
+    .hero h1 {
+      color: #FFFCF8;
+      font-size: 40px;
+    }
+
     .hero p {
-      color: white;
+      color: #EADBCB;
+      font-size: 17px;
+      margin: 0;
     }
 
     .dashboard {
-      margin-top: 25px;
+      margin-top: 28px;
     }
 
     .auth-card {
-      max-width: 450px;
-      margin: 30px auto;
-      padding: 35px;
-      background: white;
-      border-radius: 18px;
-      box-shadow: 0 10px 35px #15243b12;
+      max-width: 460px;
+      margin: 32px auto;
+      padding: 40px;
+      box-shadow: 0 6px 24px #4834241f;
+    }
+
+    .auth-card h2 {
+      font-size: 21px;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid #E6DCCF;
     }
 
     /* TRIPS AND ACTIVITIES */
 
     .trip-card,
-    .activity-card {
-      border: 1px solid #e0e6ee;
-      padding: 18px;
-      border-radius: 12px;
-      margin: 15px 0;
+    .activity-card,
+    .place-card {
+      background: #fff;
+      border: 1px solid #E6DCCF;
+      padding: 20px 22px;
+      border-radius: 14px;
+      margin: 14px 0;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .trip-card:hover,
+    .activity-card:hover,
+    .place-card:hover {
+      border-color: #D9CBBB;
+      box-shadow: 0 10px 30px #4834241a;
     }
 
     .trip-card.selected {
-      border: 2px solid #176b91;
+      border-color: #B88762;
+      background: #F3ECE2;
+      box-shadow: inset 4px 0 0 #B88762;
+    }
+
+    .trip-card p,
+    .activity-card p,
+    .place-card > p {
+      margin: 4px 0;
+      font-size: 14px;
     }
 
     .trip-card h3,
     .activity-card h3 {
-      margin: 4px 0;
+      margin: 4px 0 6px;
+    }
+
+    .trip-card button,
+    .activity-card button {
+      margin-top: 14px;
+      padding: 9px 16px;
+      font-size: 13px;
+    }
+
+    .activity-card {
+      border-left: 3px solid #B88762;
     }
 
     .itinerary {
-      margin-top: 25px;
+      margin-top: 26px;
+      scroll-margin-top: 24px;
+    }
+
+    .itinerary .layout {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 30px;
+    }
+
+    .activity-form {
+      background: #FAF7F2;
+      border: 1px solid #E6DCCF;
+      border-radius: 14px;
+      padding: 24px;
+      align-self: start;
       scroll-margin-top: 24px;
     }
 
     .activity-type,
     .place-category {
-      color: #176b91;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 1px;
+      color: #8E6447;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .activity-type,
+    .feature-tag {
+      display: inline-block;
+      background: #F3ECE2;
+      border: 1px solid #E9DFD2;
+      padding: 4px 10px;
+      border-radius: 99px;
     }
 
     .alert {
-      background: #ffeded;
-      color: #9c2525;
-      padding: 14px;
-      border-radius: 9px;
-      margin-bottom: 15px;
+      background: #FBEDE8;
+      color: #8A2F22;
+      border-left: 4px solid #A23B2C;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 18px;
     }
 
     /* DESTINATION DISCOVERY */
 
     .discovery {
-      margin-bottom: 25px;
+      margin-bottom: 26px;
+      padding: 36px;
     }
 
     .feature-tag {
-      color: #176b91;
-      font-size: 12px;
+      color: #795540;
+      font-size: 11px;
       font-weight: 600;
-      background: #e6f1f7;
-      padding: 8px 12px;
-      border-radius: 20px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding: 7px 13px;
     }
 
     .discovery-form {
@@ -1191,17 +1600,28 @@ interface AttractionPhoto {
     .search-row {
       display: flex;
       gap: 12px;
-      align-items: stretch;
     }
 
     .search-row input {
       flex: 1;
       min-width: 0;
+      padding: 15px 18px;
+      font-size: 16px;
+      border-radius: 14px;
     }
 
     .search-row button {
       white-space: nowrap;
       margin-top: 0;
+      padding: 0 26px;
+      min-height: 50px;
+      border-radius: 14px;
+    }
+
+    .search-message,
+    .empty-message,
+    .helper-text {
+      font-style: italic;
     }
 
     .search-message,
@@ -1212,57 +1632,57 @@ interface AttractionPhoto {
     .results-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      margin-top: 25px;
+      align-items: baseline;
+      gap: 16px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid #E6DCCF;
+    }
+
+    .results-header h3 {
+      font-size: 22px;
+      margin: 0;
     }
 
     .results-header span {
-      color: #69758a;
+      color: #6F655C;
       font-size: 13px;
     }
 
     .discovery-results {
       display: grid;
-      grid-template-columns:
-        repeat(auto-fit, minmax(240px, 1fr));
-      gap: 15px;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
       margin-top: 20px;
     }
 
     .place-card {
-      border: 1px solid #e0e6ee;
-      padding: 20px;
-      border-radius: 12px;
-      background: white;
-      transition:
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      padding: 22px;
     }
 
-    .place-card:hover {
-      box-shadow: 0 8px 24px #15243b14;
-      transform: translateY(-2px);
+    .place-card > p {
+      flex-grow: 1;
     }
 
-    .place-title-button {
-      display: block;
+    .place-card > .helper-text {
+      flex-grow: 0;
+    }
+
+    .place-title-button,
+    .place-title-button:hover:not(:disabled) {
       padding: 0;
-      margin: 12px 0 8px;
-      background: transparent;
-      color: #17243b;
-      font-size: 18px;
-      font-weight: 700;
+      margin: 10px 0 6px;
+      background: none;
+      box-shadow: none;
+      font-size: 20px;
       text-align: left;
     }
 
-    .place-card .secondary {
-      margin-right: 8px;
-    }
-
-    .add-place-button {
-      background: #176b91;
-      color: white;
+    .place-title-button:hover:not(:disabled) {
+      color: #795540;
     }
 
     .helper-text {
@@ -1272,90 +1692,100 @@ interface AttractionPhoto {
     /* ATTRACTION DETAILS */
 
     .place-details {
-      margin-top: 25px;
-      padding: 25px;
-      border: 1px solid #dce6ef;
-      border-radius: 16px;
-      background: #f8fbfe;
+      margin-top: 28px;
+      padding: 32px;
+      border: 1px solid #E6DCCF;
+      border-radius: 20px;
+      background: #FAF7F2;
+      scroll-margin-top: 24px;
     }
 
     .back-button {
-      margin-bottom: 15px;
+      margin-bottom: 18px;
     }
 
     .details-header {
-      padding: 10px 0 20px;
-      border-bottom: 1px solid #dce6ef;
+      padding: 8px 0 22px;
+      border-bottom: 1px solid #E6DCCF;
     }
 
     .details-header h2 {
-      font-size: 30px;
-      margin: 12px 0;
+      font-size: 36px;
+      margin: 10px 0 8px;
     }
 
     .details-content {
-      padding-top: 20px;
+      max-width: 760px;
+    }
+
+    .details-content h3 {
+      margin-top: 22px;
     }
 
     .coordinates {
-      background: white;
-      border: 1px solid #e0e6ee;
-      border-radius: 9px;
-      padding: 12px 18px;
-      margin: 15px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 32px;
+      background: #FFFCF8;
+      border: 1px solid #E6DCCF;
+      border-radius: 10px;
+      padding: 14px 20px;
+      margin: 16px 0;
     }
 
     .coordinates p {
-      margin: 5px 0;
+      margin: 0;
       font-size: 13px;
     }
 
     .map-link {
       display: inline-block;
-      padding: 12px 18px;
-      margin-top: 10px;
-      border-radius: 9px;
-      background: #e6f1f7;
-      color: #176b91;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
       font-weight: 600;
       text-decoration: none;
+      transition: background-color .2s, border-color .2s;
     }
 
     .details-actions {
-      margin-top: 25px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid #E6DCCF;
     }
 
     /* ATTRACTION PHOTOS */
 
     .attraction-photo {
-      width: 100%;
-      margin: 25px 0;
+      margin: 26px 0;
     }
 
     .attraction-photo img {
       display: block;
       width: 100%;
-      max-height: 440px;
+      max-height: 480px;
       object-fit: cover;
       border-radius: 14px;
-      background: #e9eef4;
+      background: #E9DFD2;
+      box-shadow: 0 6px 24px #4834241f;
+      transition: filter .3s;
+    }
+
+    .attraction-photo img:hover {
+      filter: brightness(1.04);
     }
 
     .photo-credit {
       font-size: 12px;
-      line-height: 1.6;
-      margin-top: 9px;
+      margin-top: 10px;
       overflow-wrap: anywhere;
     }
 
-    .photo-credit a {
-      color: #176b91;
-    }
-
     .photo-placeholder {
-      min-height: 230px;
+      min-height: 240px;
       border-radius: 14px;
-      background: #e9eef4;
+      background: #F3ECE2;
+      border: 1px dashed #D9CBBB;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1365,10 +1795,19 @@ interface AttractionPhoto {
     }
 
     .photo-placeholder span {
-      font-size: 45px;
+      font-size: 40px;
+      opacity: .75;
     }
 
     /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+
+      .itinerary .layout {
+        grid-template-columns: 1fr;
+      }
+
+    }
 
     @media (max-width: 750px) {
 
@@ -1376,13 +1815,31 @@ interface AttractionPhoto {
         grid-template-columns: 1fr;
       }
 
-      .hero {
-        padding: 25px;
+      .panel,
+      .discovery,
+      .place-details,
+      .auth-card {
+        padding: 22px 18px;
       }
 
-      .section-header {
+      .hero {
+        padding: 30px 24px;
+      }
+
+      h1,
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .section-header,
+      .results-header {
         flex-direction: column;
         align-items: flex-start;
+      }
+
+      .section-header h2,
+      .details-header h2 {
+        font-size: 26px;
       }
 
       .search-row {
@@ -1393,21 +1850,31 @@ interface AttractionPhoto {
         width: 100%;
       }
 
-      .details-header h2 {
-        font-size: 24px;
-      }
-
       .account {
-        gap: 6px;
+        gap: 8px;
         font-size: 12px;
       }
 
       .topbar {
-        padding: 15px;
+        padding: 14px 16px;
       }
 
       .brand {
-        font-size: 18px;
+        font-size: 20px;
+      }
+
+      main {
+        padding: 22px 16px 48px;
+      }
+
+    }
+
+    /* REDUCED MOTION */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      * {
+        transition: none !important;
       }
 
     }
@@ -1427,6 +1894,10 @@ interface AttractionPhoto {
         display: none !important;
       }
 
+      :host {
+        background: #fff;
+      }
+
       main {
         padding: 0;
       }
@@ -1434,6 +1905,7 @@ interface AttractionPhoto {
       .itinerary {
         border: none;
         margin: 0;
+        box-shadow: none;
       }
 
       .itinerary .layout {
@@ -1442,6 +1914,472 @@ interface AttractionPhoto {
 
       .activity-card {
         break-inside: avoid;
+      }
+
+    }
+
+    /* =================================
+       HOMEPAGE (presentation only)
+       ================================= */
+
+    /* NAVIGATION */
+
+    .topbar {
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .site-nav + .account {
+      padding-left: 16px;
+      border-left: 1px solid #E6DCCF;
+    }
+
+    .nav-link,
+    .nav-link:hover:not(:disabled) {
+      background: none;
+      box-shadow: none;
+      border: 1px solid transparent;
+      color: #302B27;
+      margin: 0;
+      padding: 8px 14px;
+      font-weight: 500;
+      letter-spacing: .02em;
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 4px;
+      height: 1px;
+      background: #B88762;
+      transform: scaleX(0);
+      transition: transform .25s ease;
+    }
+
+    .nav-link:hover:not(:disabled) {
+      color: #795540;
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta,
+    .nav-cta:hover:not(:disabled) {
+      border-color: #B88762;
+      border-radius: 999px;
+      color: #795540;
+      margin-left: 8px;
+    }
+
+    .nav-cta::after {
+      display: none;
+    }
+
+    .nav-cta:hover:not(:disabled) {
+      background: #F3ECE2;
+    }
+
+    /* SHARED */
+
+    .home-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #B88762;
+      margin-bottom: 14px;
+    }
+
+    .home-btn {
+      margin-top: 0;
+      padding: 14px 26px;
+      border-radius: 999px;
+      letter-spacing: .02em;
+      transition: background-color .25s, border-color .25s,
+        color .25s, box-shadow .25s, transform .25s;
+    }
+
+    .home-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .home-btn-primary,
+    .home-btn-primary:hover:not(:disabled) {
+      background: #B88762;
+      color: #FFFCF8;
+    }
+
+    .home-btn-primary:hover:not(:disabled) {
+      background: #A57653;
+      box-shadow: 0 10px 24px #00000033;
+    }
+
+    .home-btn-ghost {
+      background: #FFFCF81f;
+      color: #FFFCF8;
+      border-color: #FFFCF8b3;
+      backdrop-filter: blur(4px);
+    }
+
+    .home-btn-ghost:hover:not(:disabled) {
+      background: #FFFCF8;
+      color: #302B27;
+      box-shadow: 0 10px 24px #00000026;
+    }
+
+    .home-btn-outline {
+      background: transparent;
+      color: #795540;
+      border-color: #D9CBBB;
+      padding: 11px 22px;
+    }
+
+    .home-btn-outline:hover:not(:disabled) {
+      background: #795540;
+      border-color: #795540;
+      color: #FFFCF8;
+      box-shadow: 0 6px 16px #5F423226;
+    }
+
+    /* HERO */
+
+    .home-hero {
+      position: relative;
+      min-height: clamp(520px, 80vh, 760px);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #5F4232;
+    }
+
+    .home-hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 60% 50%;
+      animation: homeHeroZoom 14s ease-out both;
+    }
+
+    .home-hero-shade {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, #302B27e0 0%, #302B27b3 40%, #302B2733 75%, #302B2700 100%),
+        linear-gradient(0deg, #302B2766 0%, #302B2700 35%);
+    }
+
+    .home-hero-content {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 20px;
+      animation: homeFadeUp .9s ease-out both;
+    }
+
+    .home-hero-content > * {
+      max-width: 620px;
+    }
+
+    .home-hero .home-eyebrow {
+      color: #E9DFD2;
+    }
+
+    .home-hero h1 {
+      color: #FFFCF8;
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.08;
+      letter-spacing: -.01em;
+      margin: 0 0 20px;
+    }
+
+    .home-hero-content p {
+      color: #F3ECE2;
+      font-size: 18px;
+      line-height: 1.7;
+      margin: 0 0 34px;
+    }
+
+    .home-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .home-hero-credit {
+      position: absolute;
+      right: 16px;
+      bottom: 10px;
+      margin: 0;
+      font-size: 11px;
+      color: #FFFCF8bf;
+    }
+
+    .home-hero-credit a {
+      color: #FFFCF8;
+    }
+
+    /* SECTIONS */
+
+    .home-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 88px 20px 24px;
+    }
+
+    .home-section-heading {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 44px;
+    }
+
+    .home-section-heading h2 {
+      font-size: clamp(30px, 4vw, 40px);
+      margin: 0 0 12px;
+    }
+
+    /* FEATURED DESTINATIONS */
+
+    .home-destinations {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .home-destination {
+      background: #FFFCF8;
+      border: 1px solid #E6DCCF;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 2px #302B270d;
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .home-destination:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px #302B271f;
+    }
+
+    .home-destination-media {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #E9DFD2;
+    }
+
+    .home-destination-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s ease;
+    }
+
+    .home-destination:hover .home-destination-media img {
+      transform: scale(1.04);
+    }
+
+    .home-destination-body {
+      padding: 24px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    .home-destination-country {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #B88762;
+    }
+
+    .home-destination h3 {
+      font-size: 26px;
+      margin: 6px 0 4px;
+    }
+
+    .home-destination-body > p:not(.home-card-credit) {
+      margin: 0 0 20px;
+      flex: 1;
+    }
+
+    .home-card-credit {
+      font-size: 11px;
+      color: #8A7F75;
+      margin: 16px 0 0;
+      line-height: 1.5;
+      min-height: 3em;
+    }
+
+    .home-card-credit a {
+      color: #8A7F75;
+    }
+
+    /* HOW IT WORKS */
+
+    .home-steps-section {
+      padding-bottom: 72px;
+      border-bottom: 1px solid #E6DCCF;
+    }
+
+    .home-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .home-step {
+      padding: 34px 30px;
+      background: #FFFCF8;
+      border: 1px solid #E6DCCF;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .home-step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid #B88762;
+      color: #795540;
+      font-family: Palatino, 'Palatino Linotype', Georgia, serif;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .home-step h3 {
+      font-size: 21px;
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes homeFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes homeHeroZoom {
+      from {
+        transform: scale(1.06);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    /* HOMEPAGE RESPONSIVE */
+
+    @media (max-width: 900px) {
+
+      .home-destinations,
+      .home-steps {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+    }
+
+    @media (max-width: 750px) {
+
+      .site-nav {
+        order: 3;
+        width: 100%;
+        margin-left: -14px;
+        flex-wrap: wrap;
+      }
+
+      .site-nav + .account {
+        padding-left: 0;
+        border-left: none;
+        margin-left: auto;
+      }
+
+      .home-hero {
+        min-height: 560px;
+      }
+
+      .home-hero-shade {
+        background: linear-gradient(0deg, #302B27e6 0%, #302B2799 55%, #302B2759 100%);
+      }
+
+      .home-hero-content {
+        padding: 64px 16px 72px;
+      }
+
+      .home-hero-content p {
+        font-size: 16px;
+      }
+
+      .home-hero-actions .home-btn {
+        flex: 1 1 100%;
+      }
+
+      .home-hero-credit {
+        left: 16px;
+      }
+
+      .home-section {
+        padding: 64px 16px 16px;
+      }
+
+      .home-steps-section {
+        padding-bottom: 56px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .home-hero-image,
+      .home-hero-content {
+        animation: none;
+      }
+
+      .home-destination:hover,
+      .home-btn:hover:not(:disabled),
+      .home-destination:hover .home-destination-media img {
+        transform: none;
+      }
+
+    }
+
+    @media print {
+
+      .home {
+        display: none !important;
       }
 
     }
@@ -1520,6 +2458,51 @@ export class App implements OnInit {
 
   photoLoading = false;
   photoUnavailable = false;
+
+  // =====================================
+  // HOMEPAGE FEATURED DESTINATIONS
+  // (static, locally stored Wikimedia Commons images;
+  //  see public/images/home/ATTRIBUTION.md)
+  // =====================================
+
+  readonly featuredDestinations = [
+    {
+      city: 'Paris',
+      country: 'France',
+      query: 'Paris, France',
+      tagline: 'Grand boulevards, world-class museums, and evenings beneath the Eiffel Tower.',
+      image: 'images/home/paris.jpg',
+      alt: 'The Eiffel Tower seen from the Trocadéro fountains in Paris',
+      author: 'NonOmnisMoriar',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Eiffel_tower_from_trocadero.jpg'
+    },
+    {
+      city: 'Santorini',
+      country: 'Greece',
+      query: 'Santorini, Greece',
+      tagline: 'Whitewashed villages, blue domes, and sunsets over the Aegean caldera.',
+      image: 'images/home/santorini.jpg',
+      alt: 'Blue-domed churches of Oia overlooking the sea in Santorini',
+      author: 'Giles Laurent',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:1000_Three_domes_of_Oia_in_Santorini_Photo_by_Giles_Laurent.jpg'
+    },
+    {
+      city: 'Rome',
+      country: 'Italy',
+      query: 'Rome, Italy',
+      tagline: 'Ancient wonders, Renaissance art, and long Italian dinners in the Eternal City.',
+      image: 'images/home/rome.jpg',
+      alt: 'The Colosseum in Rome illuminated at dusk',
+      author: 'Wilfredor',
+      license: 'CC0 1.0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Colosseum_of_Rome,_Italy.jpg'
+    }
+  ];
 
   // =====================================
   // INITIALIZATION
@@ -1689,12 +2672,20 @@ export class App implements OnInit {
 
       next: user => {
 
+
         this.user = user;
+
+// Clear registration and login form fields
+        this.name = '';
+        this.email = '';
         this.password = '';
+
         this.loading = false;
+        this.registering = false;
 
         this.loadTrips();
         this.cdr.markForCheck();
+
 
       },
 
@@ -1718,6 +2709,26 @@ export class App implements OnInit {
         this.trips = [];
         this.selectedTrip = null;
         this.activities = [];
+
+        // Clear previous destination search
+        this.searchDestination = '';
+        this.searchedDestination = '';
+        this.discoveredPlaces = [];
+        this.searchCompleted = false;
+        this.searchLoading = false;
+
+// Clear selected attraction and photo
+        this.selectedPlace = null;
+        this.selectedPhoto = null;
+        this.photoLoading = false;
+        this.photoUnavailable = false;
+
+// Clear login and registration fields
+        this.name = '';
+        this.email = '';
+        this.password = '';
+        this.registering = false;
+
 
         this.error = '';
         this.loading = false;
@@ -2176,69 +3187,62 @@ export class App implements OnInit {
   // VIEW ATTRACTION AND LOAD PHOTO
   // =====================================
 
+
   viewPlace(place: DiscoveryPlace): void {
 
     this.selectedPlace = place;
-
     this.selectedPhoto = null;
     this.photoLoading = true;
     this.photoUnavailable = false;
-
     this.error = '';
 
     this.cdr.detectChanges();
 
-    const name =
-      encodeURIComponent(place.name);
+    const name = encodeURIComponent(place.name);
 
     this.http.get<AttractionPhoto | null>(
       `/api/discovery/photo?name=${name}`
-    ).pipe(timeout(15000)).subscribe({
+    ).pipe(
+      timeout(15000)
+    ).subscribe({
 
       next: photo => {
 
-        // Ignore an old request if the user
-        // selected another attraction.
-        if (this.selectedPlace !== place) {
-          return;
-        }
+        // Ignore responses for attractions no longer selected.
+        if (this.selectedPlace !== place) return;
 
         this.selectedPhoto = photo;
-
         this.photoLoading = false;
         this.photoUnavailable = !photo;
 
-        this.cdr.markForCheck();
-
+        // Update the displayed photo immediately.
+        this.cdr.detectChanges();
       },
 
-      error: () => {
+      error: err => {
 
-        if (this.selectedPlace !== place) {
-          return;
-        }
+        if (this.selectedPlace !== place) return;
+
+        console.error('Attraction photo request failed:', err);
 
         this.selectedPhoto = null;
-
         this.photoLoading = false;
         this.photoUnavailable = true;
 
-        this.cdr.markForCheck();
-
+        this.cdr.detectChanges();
       }
 
     });
 
     requestAnimationFrame(() => {
-
       document.querySelector('.place-details')
         ?.scrollIntoView({
           behavior: 'smooth',
           block: 'start'
         });
-
     });
   }
+
 
   // =====================================
   // CLOSE ATTRACTION DETAILS
@@ -2253,7 +3257,6 @@ export class App implements OnInit {
     this.photoUnavailable = false;
 
     this.error = '';
-
     this.cdr.markForCheck();
   }
 
@@ -2332,6 +3335,33 @@ export class App implements OnInit {
 
   printItinerary(): void {
     window.print();
+  }
+
+  // =====================================
+  // HOMEPAGE NAVIGATION HELPERS
+  // =====================================
+
+  scrollToSection(selector: string): void {
+
+    document.querySelector(selector)
+      ?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+  }
+
+  // Reuses the existing Geoapify search (searchPlaces).
+  exploreDestination(destination: string): void {
+
+    if (this.searchLoading) {
+      return;
+    }
+
+    this.searchDestination = destination;
+    this.searchPlaces();
+
+    this.cdr.detectChanges();
+    this.scrollToSection('.discovery');
   }
 
 }
