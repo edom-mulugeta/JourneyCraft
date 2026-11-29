@@ -1,0 +1,11 @@
+1ada7f1 | 2026-11-28 15:32:36 -0500 | feat: finalize JourneyCraft homepage and warm luxury UI
+355f730 | 2026-11-24 12:51:46 -0500 | checkpoint: working JourneyCraft before UI redesign
+e3a7a97 | 2026-11-20 18:00:03 -0500 | feat: implement secure trip management CRUD and unit tests
+2db3c25 | 2026-11-19 14:54:17 -0500 | feat: implement login session authentication and logout
+4350c95 | 2026-11-17 13:49:11 -0500 | feat: implement user registration with validation and tests
+843c0cb | 2026-11-16 12:48:12 -0500 | feat: initialize backend and implement health API
+5a96bd2 | 2026-11-14 18:11:26 -0500 | docs: add JourneyCraft ER and UML designs
+9fc6ffc | 2024-07-17 02:48:21 +0000 | Corrected mispelling
+808c354 | 2023-02-27 18:18:19 +0000 | Added Branching instructions to README
+5c6cab3 | 2023-02-13 15:45:36 +0000 | Added WGU Template README.md
+835201f | 2023-02-13 15:42:43 +0000 | Initial commit
