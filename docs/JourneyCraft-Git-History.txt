@@ -1,3 +1,7 @@
+ef036f9 | 2026-11-28 23:43:38 -0500 | docs: update individual unit test evidence
+a747f4e | 2026-11-28 22:12:24 -0500 | docs: add GitLab branch history for Task 3
+0355858 | 2026-11-28 22:09:53 -0500 | docs: finalize JourneyCraft technical README for Task 3
+bcd5754 | 2026-11-28 20:30:21 -0500 | feat: add polymorphic activity descriptions and unit tests
 1ada7f1 | 2026-11-28 15:32:36 -0500 | feat: finalize JourneyCraft homepage and warm luxury UI
 355f730 | 2026-11-24 12:51:46 -0500 | checkpoint: working JourneyCraft before UI redesign
 e3a7a97 | 2026-11-20 18:00:03 -0500 | feat: implement secure trip management CRUD and unit tests
