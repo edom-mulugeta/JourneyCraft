@@ -1,0 +1,43 @@
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: journeycraft
+      POSTGRES_USER: journeycraft_app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - journeycraft_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U journeycraft_app -d journeycraft"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    image: journeycraft-backend:local
+    ports:
+      - "8081:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/journeycraft
+      SPRING_DATASOURCE_USERNAME: journeycraft_app
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      GEOAPIFY_API_KEY: ${GEOAPIFY_API_KEY:-}
+      WIKIMEDIA_USER_AGENT: ${WIKIMEDIA_USER_AGENT:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    image: journeycraft-frontend:local
+    ports:
+      - "8082:80"
+    depends_on:
+      - backend
+
+volumes:
+  journeycraft_db_data:
